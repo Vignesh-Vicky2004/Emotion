@@ -1,0 +1,13 @@
+# requirements.txt
+fastapi
+uvicorn[standard]
+python-multipart
+firebase-admin
+pillow
+imgbeddings
+scikit-learn
+chromadb
+pydantic
+uuid
+# You can also add transformers and huggingface-hub here if you want
+# but pip will install them as dependencies of imgbeddings anyway.
