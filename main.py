@@ -2,13 +2,13 @@
 from fastapi import FastAPI, File, UploadFile, Form
 import uvicorn
 
-from services import add_face_logic, recognize_faces_logic
-from models import AddFaceResponse, RecognizeFacesResponse
+from services import add_face_logic, process_video_and_log_emotions_logic
+from models import AddFaceResponse, ProcessVideoResponse
 
 app = FastAPI(
-    title="Face Recognition API",
-    description="A scalable API for adding and recognizing faces using FastAPI, Firebase, and ChromaDB.",
-    version="1.0.0"
+    title="Face Recognition & Emotion API",
+    description="An API for adding faces, and processing videos to recognize faces and log their emotions over time.",
+    version="2.0.0"
 )
 
 @app.post("/add-face/", response_model=AddFaceResponse)
@@ -17,21 +17,21 @@ async def add_face_endpoint(
     file: UploadFile = File(...)
 ):
     """
-    Add a new face to the recognition database.
-    - Requires a name and an image file.
-    - The image should contain exactly one face.
+    Add a new face to the recognition database from a single image.
+    The image should contain exactly one face.
     """
     result = await add_face_logic(name, file)
     return result
 
-@app.post("/recognize/", response_model=RecognizeFacesResponse)
-async def recognize_endpoint(file: UploadFile = File(...)):
+@app.post("/process-video/", response_model=ProcessVideoResponse)
+async def process_video_endpoint(file: UploadFile = File(...)):
     """
-    Recognize all faces in an uploaded image.
-    - Takes an image file that can contain one or more faces.
-    - Returns a list of matches with similarity scores.
+    Process a video file to recognize known faces and log their emotions.
+    - Takes a video file (e.g., MP4).
+    - For each frame, detects faces, recognizes them, and analyzes their emotions.
+    - Stores emotion data with a timestamp in Firebase under the recognized person's record.
     """
-    result = await recognize_faces_logic(file)
+    result = await process_video_and_log_emotions_logic(file)
     return result
 
 if __name__ == "__main__":

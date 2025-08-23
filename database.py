@@ -16,10 +16,6 @@ bucket = storage.bucket()
 print("✅ Firebase initialized.")
 
 # --- ChromaDB Initialization ---
-# This creates a persistent client that saves data to the './chroma_db' directory.
 client = chromadb.PersistentClient(path="./chroma_db")
-
-# Get or create a collection named 'faces'.
-# This collection will store and index our face embeddings.
 chroma_collection = client.get_or_create_collection("faces")
 print("✅ ChromaDB collection loaded/created.")

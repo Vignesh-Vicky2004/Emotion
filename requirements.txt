@@ -9,5 +9,9 @@ scikit-learn
 chromadb
 pydantic
 uuid
-# You can also add transformers and huggingface-hub here if you want
-# but pip will install them as dependencies of imgbeddings anyway.
+
+# New additions for emotion detection
+opencv-python
+mediapipe
+deepface
+numpy
